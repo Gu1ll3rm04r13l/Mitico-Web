@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mítico — Pizza napolitana & coctelería en Miramar</title>
+<meta name="description" content="Pizza estilo napolitana y coctelería de autor. Viernes y sábados de 20 a 2hs en Miramar. Take Away o delivery.">
+<meta name="theme-color" content="#1F3D2E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --verde:#1F3D2E;
+  --verde-oscuro:#0E1F18;
+  --verde-medio:#173024;
+  --dorado:#C4963A;
+  --dorado-suave:#D9B05C;
+  --crema:#E8DDC4;
+  --crema-clara:#F2EBD9;
+  --tinta:#0A0F0C;
+  --linea:rgba(232,221,196,.15);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--verde)}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--verde);
+  color:var(--crema);
+  line-height:1.6;
+  overflow-x:hidden;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+  background-image:radial-gradient(rgba(232,221,196,.025) 1px,transparent 1px);
+  background-size:3px 3px;mix-blend-mode:overlay;opacity:.6;
+}
+::selection{background:var(--dorado);color:var(--verde-oscuro)}
+
+/* ===== Cursor decorative blob ===== */
+.blob{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(120px);opacity:.18;pointer-events:none;z-index:0;background:var(--dorado);transition:transform .4s ease}
+.blob.b2{background:var(--crema);opacity:.06;width:380px;height:380px}
+
+/* ===== Scroll ===== */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--verde-oscuro)}
+::-webkit-scrollbar-thumb{background:var(--verde-medio);border-radius:10px;border:2px solid var(--verde-oscuro)}
+::-webkit-scrollbar-thumb:hover{background:var(--dorado)}
+
+/* ===== Nav ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:18px 40px;display:flex;justify-content:space-between;align-items:center;
+  transition:all .35s ease;backdrop-filter:blur(0px);
+}
+nav.scrolled{
+  background:rgba(14,31,24,.78);backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--linea);padding:14px 40px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--crema);
+}
+.brand-mark{
+  width:44px;height:44px;border-radius:50%;
+  background:var(--verde-medio);
+  border:1.5px solid var(--dorado);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:900;font-size:11px;
+  letter-spacing:1px;color:var(--crema);position:relative;
+}
+.brand-mark::after{
+  content:"";position:absolute;inset:-4px;border-radius:50%;
+  border:1px solid var(--dorado);opacity:.4;
+}
+.brand-name{font-family:'Playfair Display',serif;font-weight:700;font-size:18px;letter-spacing:.5px}
+.brand-name em{font-style:italic;font-weight:400;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:block;margin-top:-2px;color:var(--dorado)}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{
+  color:var(--crema);text-decoration:none;font-size:13px;letter-spacing:1.2px;
+  text-transform:uppercase;font-weight:500;position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:"";position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--dorado);transition:width .3s;
+}
+.nav-links a:hover{color:var(--dorado)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--dorado);color:var(--verde-oscuro);padding:10px 20px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  transition:all .3s;border:1.5px solid var(--dorado);
+}
+.nav-cta:hover{background:transparent;color:var(--dorado)}
+.nav-cta::after{display:none!important}
+.mobile-menu{display:none;cursor:pointer;width:32px;height:32px;flex-direction:column;justify-content:center;gap:5px}
+.mobile-menu span{display:block;height:1.5px;background:var(--crema);transition:.3s}
+
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  nav.scrolled{padding:12px 20px}
+  .nav-links{display:none;position:fixed;top:70px;left:0;right:0;background:var(--verde-oscuro);flex-direction:column;padding:30px;gap:22px;border-bottom:1px solid var(--linea)}
+  .nav-links.open{display:flex}
+  .mobile-menu{display:flex}
+}
+
+/* ===== Hero ===== */
+.hero{
+  min-height:100vh;padding:130px 40px 80px;position:relative;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;
+  max-width:1400px;margin:0 auto;
+}
+.hero-left{position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+  color:var(--dorado);margin-bottom:24px;
+}
+.eyebrow::before{content:"";width:32px;height:1px;background:var(--dorado)}
+.hero h1{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(48px,7.5vw,108px);line-height:.95;letter-spacing:-2px;
+  color:var(--crema-clara);margin-bottom:28px;
+}
+.hero h1 em{
+  font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500;
+  color:var(--dorado);display:block;font-size:.95em;letter-spacing:-1px;
+}
+.hero-lead{
+  font-size:18px;line-height:1.65;max-width:480px;color:rgba(232,221,196,.85);
+  margin-bottom:36px;font-weight:300;
+}
+.hero-lead strong{color:var(--crema);font-weight:600}
+
+.hero-meta{
+  display:flex;gap:36px;margin-bottom:40px;flex-wrap:wrap;
+}
+.hero-meta-item{
+  border-left:1px solid var(--linea);padding-left:18px;
+}
+.hero-meta-item small{
+  display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--dorado);margin-bottom:6px;font-weight:600;
+}
+.hero-meta-item span{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--crema-clara)}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  padding:16px 28px;border-radius:999px;font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-flex;
+  align-items:center;gap:10px;transition:all .35s cubic-bezier(.4,0,.2,1);border:1.5px solid;
+  cursor:pointer;
+}
+.btn-primary{background:var(--dorado);color:var(--verde-oscuro);border-color:var(--dorado)}
+.btn-primary:hover{background:var(--crema);border-color:var(--crema);transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(196,150,58,.5)}
+.btn-ghost{background:transparent;color:var(--crema);border-color:var(--linea)}
+.btn-ghost:hover{border-color:var(--crema);background:rgba(232,221,196,.04)}
+.btn svg{width:14px;height:14px}
+
+/* ===== Hero IG card ===== */
+.ig-card{
+  background:linear-gradient(165deg,var(--verde-medio),var(--verde-oscuro));
+  border:1px solid var(--linea);
+  border-radius:24px;padding:30px;position:relative;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.5),0 0 0 1px rgba(196,150,58,.05);
+  overflow:hidden;
+}
+.ig-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--dorado),var(--crema),var(--dorado));
+}
+.ig-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
+.ig-pic-wrap{position:relative;flex-shrink:0}
+.ig-pic-ring{
+  width:108px;height:108px;border-radius:50%;padding:3px;
+  background:conic-gradient(from 0deg,var(--dorado),var(--crema),var(--dorado-suave),var(--dorado));
+  animation:spin 8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ig-pic-ring::before{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--verde-medio);z-index:1;
+}
+.ig-pic{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;position:relative;z-index:2;
+  border:2px solid var(--verde-medio);
+}
+.ig-head-info{flex:1;padding-top:6px}
+.ig-handle{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--crema-clara);
+  display:flex;align-items:center;gap:8px;line-height:1.2;
+}
+.ig-cat{font-size:12px;color:var(--dorado);letter-spacing:1px;text-transform:uppercase;font-weight:600;margin:6px 0 4px}
+.ig-loc{font-size:13px;color:rgba(232,221,196,.7);display:flex;align-items:center;gap:6px}
+.ig-loc svg{width:11px;height:11px;color:var(--dorado)}
+
+.ig-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  background:rgba(14,31,24,.5);border:1px solid var(--linea);
+  border-radius:14px;padding:16px;margin-bottom:20px;
+}
+.ig-stat{text-align:center}
+.ig-stat-n{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--crema-clara);line-height:1}
+.ig-stat-l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(232,221,196,.65);margin-top:4px;font-weight:500}
+
+.ig-bio{
+  font-size:13.5px;line-height:1.7;color:rgba(232,221,196,.92);
+  padding:0 4px 18px;border-bottom:1px dashed var(--linea);margin-bottom:18px;
+  white-space:pre-line;
+}
+
+.ig-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ig-btn{
+  text-align:center;padding:9px 12px;border-radius:8px;font-size:12px;
+  font-weight:600;text-decoration:none;letter-spacing:.5px;transition:all .25s;
+}
+.ig-btn-fill{background:var(--dorado);color:var(--verde-oscuro)}
+.ig-btn-fill:hover{background:var(--crema)}
+.ig-btn-out{background:transparent;color:var(--crema);border:1px solid var(--linea)}
+.ig-btn-out:hover{border-color:var(--dorado);color:var(--dorado)}
+
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-radius:10px;overflow:hidden}
+.ig-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .5s,filter .35s}
+.ig-grid a{display:block;overflow:hidden;background:var(--verde-oscuro)}
+.ig-grid a:hover img{transform:scale(1.08);filter:brightness(.85)}
+
+.ig-foot{
+  display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--linea);font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(232,221,196,.55);
+}
+.ig-foot a{color:var(--dorado);text-decoration:none;font-weight:600;letter-spacing:1px}
+
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:60px;padding-top:110px}
+  .hero h1{font-size:clamp(44px,11vw,80px)}
+  .ig-card{max-width:480px;margin:0 auto}
+}
+@media(max-width:520px){
+  .hero{padding:110px 20px 60px}
+  .ig-card{padding:24px}
+  .ig-head{gap:14px}
+  .ig-pic-ring{width:92px;height:92px}
+}
+
+/* ===== Sections ===== */
+section{padding:120px 40px;position:relative;z-index:2}
+.wrap{max-width:1200px;margin:0 auto}
+.section-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:600;
+  color:var(--dorado);margin-bottom:18px;
+}
+.section-eyebrow::before{content:"";width:24px;height:1px;background:var(--dorado)}
+.section-title{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(38px,5vw,68px);line-height:1.05;letter-spacing:-1.5px;
+  margin-bottom:24px;color:var(--crema-clara);
+}
+.section-title em{font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--dorado)}
+
+/* ===== Filosofía ===== */
+.filo{background:var(--verde-oscuro);position:relative}
+.filo::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--dorado),transparent);opacity:.35;
+}
+.filo-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.filo-img{position:relative}
+.filo-img img{
+  width:100%;border-radius:18px;display:block;filter:saturate(1.05);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.6);
+}
+.filo-img::after{
+  content:"";position:absolute;inset:14px;border:1px solid var(--dorado);border-radius:18px;
+  pointer-events:none;opacity:.5;
+}
+.filo-text p{font-size:17px;line-height:1.8;color:rgba(232,221,196,.85);margin-bottom:20px;font-weight:300}
+.filo-text p strong{color:var(--crema-clara);font-weight:500}
+.filo-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+.pillar{
+  padding:24px;border:1px solid var(--linea);border-radius:14px;
+  background:linear-gradient(160deg,rgba(232,221,196,.04),transparent);
+  transition:all .35s;
+}
+.pillar:hover{border-color:var(--dorado);transform:translateY(-3px)}
+.pillar-n{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--dorado);font-style:italic;margin-bottom:8px}
+.pillar h4{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--crema-clara);margin-bottom:10px}
+.pillar p{font-size:13.5px;line-height:1.65;color:rgba(232,221,196,.7)}
+
+@media(max-width:900px){
+  .filo-grid{grid-template-columns:1fr;gap:50px}
+  section{padding:80px 24px}
+}
+
+/* ===== Galería ===== */
+.galeria-wrap{max-width:1400px;margin:0 auto}
+.galeria-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px;flex-wrap:wrap;gap:30px}
+.galeria-head p{font-size:15px;color:rgba(232,221,196,.7);max-width:420px;line-height:1.7}
+.masonry{
+  columns:3 280px;column-gap:18px;
+}
+.masonry-item{
+  break-inside:avoid;margin-bottom:18px;border-radius:14px;overflow:hidden;position:relative;
+  background:var(--verde-medio);cursor:pointer;
+}
+.masonry-item img{
+  width:100%;display:block;transition:transform .8s cubic-bezier(.2,.7,.3,1);filter:saturate(1.05);
+}
+.masonry-item::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(14,31,24,.7));
+  opacity:0;transition:opacity .35s;
+}
+.masonry-item:hover img{transform:scale(1.07)}
+.masonry-item:hover::after{opacity:1}
+.masonry-item .tag{
+  position:absolute;bottom:14px;left:16px;color:var(--crema);font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;font-weight:600;opacity:0;transform:translateY(8px);transition:.35s;z-index:2;
+}
+.masonry-item:hover .tag{opacity:1;transform:translateY(0)}
+
+/* ===== Stats band ===== */
+.stats{
+  background:var(--verde-oscuro);padding:80px 40px;position:relative;
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+}
+.stats-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+}
+.stat-block{text-align:center;position:relative}
+.stat-block:not(:last-child)::after{
+  content:"";position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  width:1px;height:50%;background:var(--linea);
+}
+.stat-n{
+  font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(40px,5vw,68px);
+  line-height:1;color:var(--dorado);letter-spacing:-1px;
+}
+.stat-n em{font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:.6em;margin-left:4px}
+.stat-l{
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(232,221,196,.7);
+  margin-top:10px;font-weight:600;
+}
+@media(max-width:760px){
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:40px 20px}
+  .stat-block:nth-child(2)::after{display:none}
+}
+
+/* ===== Ritual (horarios + ubicación + delivery) ===== */
+.ritual{position:relative}
+.ritual-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
+.ritual-card{
+  padding:36px 30px;border:1px solid var(--linea);border-radius:18px;
+  background:linear-gradient(165deg,rgba(232,221,196,.04),transparent);
+  position:relative;overflow:hidden;transition:all .4s;
+}
+.ritual-card::before{
+  content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--dorado);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s;
+}
+.ritual-card:hover::before{transform:scaleX(1)}
+.ritual-card:hover{transform:translateY(-6px);border-color:rgba(196,150,58,.4)}
+.ritual-icon{
+  width:48px;height:48px;border-radius:50%;background:var(--verde-medio);
+  border:1px solid var(--dorado);display:flex;align-items:center;justify-content:center;
+  margin-bottom:22px;color:var(--dorado);
+}
+.ritual-icon svg{width:20px;height:20px}
+.ritual-card h3{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;
+  color:var(--crema-clara);margin-bottom:14px;
+}
+.ritual-card p{font-size:14.5px;line-height:1.75;color:rgba(232,221,196,.78);margin-bottom:10px}
+.ritual-card strong{color:var(--crema-clara);font-weight:600}
+.ritual-card a{color:var(--dorado);text-decoration:none;font-weight:600;border-bottom:1px solid transparent;transition:border .25s}
+.ritual-card a:hover{border-bottom-color:var(--dorado)}
+@media(max-width:900px){.ritual-grid{grid-template-columns:1fr}}
+
+/* ===== Carta CTA ===== */
+.carta-cta{
+  margin-top:80px;padding:60px 50px;border-radius:24px;
+  background:
+    radial-gradient(ellipse at top right,rgba(196,150,58,.15),transparent 60%),
+    linear-gradient(135deg,var(--verde-medio),var(--verde-oscuro));
+  border:1px solid var(--linea);
+  display:grid;grid-template-columns:1.2fr auto;gap:40px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.carta-cta::before{
+  content:"";position:absolute;top:-100px;right:-100px;width:300px;height:300px;
+  background:radial-gradient(circle,rgba(196,150,58,.2),transparent 70%);
+}
+.carta-cta h3{
+  font-family:'Playfair Display',serif;font-size:clamp(28px,3vw,44px);font-weight:900;
+  color:var(--crema-clara);line-height:1.1;margin-bottom:16px;letter-spacing:-.5px;
+}
+.carta-cta h3 em{font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--dorado)}
+.carta-cta p{color:rgba(232,221,196,.8);font-size:15px;max-width:520px;line-height:1.7}
+.carta-cta .btn{position:relative;z-index:2}
+@media(max-width:760px){
+  .carta-cta{grid-template-columns:1fr;padding:40px 28px;text-align:center}
+}
+
+/* ===== Footer ===== */
+footer{
+  background:var(--verde-oscuro);padding:80px 40px 40px;
+  border-top:1px solid var(--linea);position:relative;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;margin-bottom:60px;
+}
+.footer-brand h4{
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--crema-clara);margin-bottom:12px;
+}
+.footer-brand h4 em{font-style:italic;font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--dorado)}
+.footer-brand p{font-size:14px;line-height:1.7;color:rgba(232,221,196,.7);max-width:340px}
+.footer-col h5{
+  font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--dorado);
+  font-weight:700;margin-bottom:20px;
+}
+.footer-col a,.footer-col p{display:block;color:rgba(232,221,196,.78);text-decoration:none;font-size:14px;margin-bottom:10px;transition:color .25s;line-height:1.5}
+.footer-col a:hover{color:var(--dorado)}
+.socials{display:flex;gap:12px;margin-top:8px}
+.socials a{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);
+  display:flex;align-items:center;justify-content:center;color:var(--crema);
+  margin-bottom:0;transition:all .3s;
+}
+.socials a:hover{background:var(--dorado);color:var(--verde-oscuro);border-color:var(--dorado);transform:translateY(-2px)}
+.socials svg{width:16px;height:16px}
+.foot-bot{
+  max-width:1200px;margin:0 auto;padding-top:30px;border-top:1px solid var(--linea);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+  font-size:12px;color:rgba(232,221,196,.5);letter-spacing:.5px;
+}
+.foot-bot a{color:var(--dorado);text-decoration:none}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:40px}}
+
+/* ===== Reveal animation ===== */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.3,1),transform .9s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal[data-delay="1"]{transition-delay:.1s}
+.reveal[data-delay="2"]{transition-delay:.2s}
+.reveal[data-delay="3"]{transition-delay:.3s}
+.reveal[data-delay="4"]{transition-delay:.4s}
+
+/* ===== Floating WhatsApp ===== */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:90;
+  width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 12px 30px -6px rgba(37,211,102,.5);transition:transform .3s;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+</style>
+</head>
+<body>
+
+<div class="blob" id="blob"></div>
+<div class="blob b2" id="blob2"></div>
+
+<nav id="nav">
+  <a href="#" class="brand">
+    <div class="brand-mark">M</div>
+    <div class="brand-name">Mítico<em>Pizza & Cocktail</em></div>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#filosofia">Filosofía</a>
+    <a href="#galeria">Galería</a>
+    <a href="#ritual">El ritual</a>
+    <a href="https://mitico-theta.vercel.app" target="_blank" rel="noopener">Carta</a>
+    <a href="https://wa.me/5492236215071" class="nav-cta">Reservar</a>
+  </div>
+  <div class="mobile-menu" id="mob"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-left reveal">
+    <div class="eyebrow">Miramar · Buenos Aires</div>
+    <h1>Pizza<br>napolitana<em>& coctelería de autor.</em></h1>
+    <p class="hero-lead">
+      Masa que <strong>fermenta 48 horas</strong>. Cocteles pensados como receta, no como pedido.
+      Un ritual de viernes y sábado, hecho con tiempo, fuego y un puñado de obsesiones.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <small>Abierto</small>
+        <span>Vie & Sáb · 20–02</span>
+      </div>
+      <div class="hero-meta-item">
+        <small>Dirección</small>
+        <span>Calle 13 #847</span>
+      </div>
+      <div class="hero-meta-item">
+        <small>Comunidad</small>
+        <span>5.598 en IG</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="https://wa.me/5492236215071" class="btn btn-primary" target="_blank" rel="noopener">
+        Reservar mesa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://mitico-theta.vercel.app" class="btn btn-ghost" target="_blank" rel="noopener">
+        Ver carta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <aside class="ig-card reveal" data-delay="2">
+    <div class="ig-head">
+      <div class="ig-pic-wrap">
+        <div class="ig-pic-ring">
+          <img class="ig-pic" src="assets/instagram/profile.jpg" alt="Mítico logo">
+        </div>
+      </div>
+      <div class="ig-head-info">
+        <div class="ig-handle">mitico.bar</div>
+        <div class="ig-cat">Restaurante · Italian</div>
+        <div class="ig-loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 10-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          Miramar, Buenos Aires
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-stats">
+      <div class="ig-stat"><div class="ig-stat-n">182</div><div class="ig-stat-l">publicaciones</div></div>
+      <div class="ig-stat"><div class="ig-stat-n">5.598</div><div class="ig-stat-l">seguidores</div></div>
+      <div class="ig-stat"><div class="ig-stat-n">57</div><div class="ig-stat-l">seguidos</div></div>
+    </div>
+
+    <div class="ig-bio">🍕 Pizza estilo napolitana
+🍹 Coctelería de autor
+⏱ Abierto viernes y sábado 20 a 2am
+📲 Take Away o delivery por wpp</div>
+
+    <div class="ig-actions">
+      <a class="ig-btn ig-btn-fill" href="https://wa.me/5492236215071" target="_blank" rel="noopener">Contactar</a>
+      <a class="ig-btn ig-btn-out" href="https://mitico-theta.vercel.app" target="_blank" rel="noopener">Carta</a>
+    </div>
+
+    <div class="ig-grid">
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-3.jpg" alt=""></a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-5.jpg" alt=""></a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-8.jpg" alt=""></a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-7.jpg" alt=""></a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-9.jpg" alt=""></a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener"><img src="assets/instagram/post-12.jpg" alt=""></a>
+    </div>
+
+    <div class="ig-foot">
+      <span>@mitico.bar</span>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener">Seguir en Instagram →</a>
+    </div>
+  </aside>
+</header>
+
+<!-- FILOSOFÍA -->
+<section class="filo" id="filosofia">
+  <div class="wrap filo-grid">
+    <div class="filo-img reveal">
+      <img src="assets/instagram/post-3.jpg" alt="Pizza napolitana Mítico">
+    </div>
+    <div class="filo-text reveal" data-delay="2">
+      <div class="section-eyebrow">Nuestra obsesión</div>
+      <h2 class="section-title">Lo clásico,<br><em>hecho perfecto.</em></h2>
+      <p>
+        En Mítico hay una sola regla: <strong>las cosas que importan tardan</strong>.
+        La masa eleva desde el día anterior. Los almíbares se cocinan a fuego lento.
+        Cada pizza pasa por un proceso que es fundamental para tener una calidad excepcional.
+      </p>
+      <p>
+        No buscamos volumen. Buscamos que la noche valga la pena: dos turnos por semana,
+        una cocina que respira, y una barra donde cada coctel está pensado como una receta.
+      </p>
+      <div class="filo-pillars">
+        <div class="pillar">
+          <div class="pillar-n">— 01</div>
+          <h4>Masa de 48 horas</h4>
+          <p>Fermentación larga. Aire, corteza, ligereza.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-n">— 02</div>
+          <h4>Cocktail de autor</h4>
+          <p>Recetas propias, técnica, ingredientes elegidos.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-n">— 03</div>
+          <h4>Solo 2 noches</h4>
+          <p>Viernes y sábado. Nunca apurados.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-n">— 04</div>
+          <h4>Pizza Doppia</h4>
+          <p>Dos sabores en una. Para los indecisos felices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="galeria-wrap">
+    <div class="galeria-head">
+      <div class="reveal">
+        <div class="section-eyebrow">Lo que pasa adentro</div>
+        <h2 class="section-title">El feed,<br><em>en su salsa.</em></h2>
+      </div>
+      <p class="reveal" data-delay="2">
+        Capturas reales del horno, la barra y las noches de Mítico. Si querés ver más,
+        nuestro Instagram nunca para.
+      </p>
+    </div>
+
+    <div class="masonry">
+      <div class="masonry-item reveal"><img src="assets/instagram/post-3.jpg" alt="Pizza napolitana"><span class="tag">Lo clásico</span></div>
+      <div class="masonry-item reveal" data-delay="1"><img src="assets/instagram/post-8.jpg" alt="Proceso pizza"><span class="tag">El proceso</span></div>
+      <div class="masonry-item reveal" data-delay="2"><img src="assets/instagram/post-2.jpg" alt="Fin de semana"><span class="tag">Cuenta regresiva</span></div>
+      <div class="masonry-item reveal"><img src="assets/instagram/post-5.jpg" alt="Productos Mítico"><span class="tag">¿Poooor?</span></div>
+      <div class="masonry-item reveal" data-delay="1"><img src="assets/instagram/post-7.jpg" alt="Pizza al horno"><span class="tag">5 minutos</span></div>
+      <div class="masonry-item reveal" data-delay="2"><img src="assets/instagram/post-9.jpg" alt="Cuenta regresiva"><span class="tag">El ritual</span></div>
+      <div class="masonry-item reveal"><img src="assets/instagram/post-4.jpg" alt="Mítico noche"><span class="tag">Findes</span></div>
+      <div class="masonry-item reveal" data-delay="1"><img src="assets/instagram/post-6.jpg" alt="Mítico"><span class="tag">Detalles</span></div>
+      <div class="masonry-item reveal" data-delay="2"><img src="assets/instagram/post-10.jpg" alt="Entrada"><span class="tag">Entradas</span></div>
+      <div class="masonry-item reveal"><img src="assets/instagram/post-12.jpg" alt="Pizza Doppia"><span class="tag">Doppia</span></div>
+      <div class="masonry-item reveal" data-delay="1"><img src="assets/instagram/post-1.jpg" alt="Cocktail"><span class="tag">Barra</span></div>
+      <div class="masonry-item reveal" data-delay="2"><img src="assets/instagram/post-11.jpg" alt="Mítico cocina"><span class="tag">Cocina</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat-block reveal">
+      <div class="stat-n" data-count="182">0</div>
+      <div class="stat-l">Posts en IG</div>
+    </div>
+    <div class="stat-block reveal" data-delay="1">
+      <div class="stat-n" data-count="5598">0</div>
+      <div class="stat-l">Seguidores</div>
+    </div>
+    <div class="stat-block reveal" data-delay="2">
+      <div class="stat-n" data-count="48"><em>hs</em></div>
+      <div class="stat-l">Fermentación masa</div>
+    </div>
+    <div class="stat-block reveal" data-delay="3">
+      <div class="stat-n" data-count="2"><em>noches</em></div>
+      <div class="stat-l">A la semana</div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL -->
+<section class="ritual" id="ritual">
+  <div class="wrap">
+    <div class="reveal" style="max-width:680px;margin-bottom:10px">
+      <div class="section-eyebrow">El ritual</div>
+      <h2 class="section-title">Cómo<br>visitarnos.</h2>
+      <p style="color:rgba(232,221,196,.75);font-size:16px;line-height:1.75;max-width:560px">
+        Tres formas de probar Mítico. Reservá con tiempo: las mesas vuelan rápido los fines de semana.
+      </p>
+    </div>
+
+    <div class="ritual-grid">
+      <div class="ritual-card reveal">
+        <div class="ritual-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Horarios</h3>
+        <p><strong>Viernes y sábados</strong><br>De 20:00 a 02:00 hs</p>
+        <p style="margin-top:14px;font-size:13px;color:rgba(232,221,196,.6)">Cerrado el resto de la semana. Eventos privados a coordinar.</p>
+      </div>
+
+      <div class="ritual-card reveal" data-delay="1">
+        <div class="ritual-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 10-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+        </div>
+        <h3>Ubicación</h3>
+        <p><strong>Calle 13 #847</strong><br>Miramar, Buenos Aires (CP 7607)</p>
+        <p style="margin-top:14px"><a href="https://maps.google.com/?q=Calle+13+847+Miramar+Buenos+Aires" target="_blank" rel="noopener">Ver en Google Maps →</a></p>
+      </div>
+
+      <div class="ritual-card reveal" data-delay="2">
+        <div class="ritual-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <h3>Delivery & Take Away</h3>
+        <p>Pedís por <strong>WhatsApp</strong>, retirás o te lo llevamos.</p>
+        <p style="margin-top:14px"><a href="https://wa.me/5492236215071" target="_blank" rel="noopener">+54 9 223 621-5071 →</a></p>
+      </div>
+    </div>
+
+    <!-- Carta CTA -->
+    <div class="carta-cta reveal">
+      <div>
+        <h3>¿Querés ver la carta<br><em>completa?</em></h3>
+        <p>Pizzas napolitanas, entradas y coctelería de autor. Mirá todos los sabores y armá tu noche antes de venir.</p>
+      </div>
+      <a href="https://mitico-theta.vercel.app" target="_blank" rel="noopener" class="btn btn-primary">
+        Abrir carta
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>Mítico<em>Pizza & Cocktail Bar</em></h4>
+      <p>Pizza napolitana y coctelería de autor en Miramar, Buenos Aires. Viernes y sábados, hechos con tiempo.</p>
+      <div class="socials" style="margin-top:20px">
+        <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1112.6 8 4 4 0 0116 11.4z"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+        </a>
+        <a href="https://wa.me/5492236215071" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </a>
+        <a href="https://maps.google.com/?q=Calle+13+847+Miramar+Buenos+Aires" target="_blank" rel="noopener" aria-label="Maps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-7.5 8-13a8 8 0 10-16 0c0 5.5 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Visitar</h5>
+      <p>Calle 13 #847<br>Miramar, BA · 7607</p>
+      <p>Vie & Sáb · 20 a 02 hs</p>
+      <a href="https://maps.google.com/?q=Calle+13+847+Miramar+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div class="footer-col">
+      <h5>Pedir</h5>
+      <a href="https://wa.me/5492236215071" target="_blank" rel="noopener">WhatsApp: 223 621-5071</a>
+      <a href="https://mitico-theta.vercel.app" target="_blank" rel="noopener">Ver carta completa</a>
+      <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener">@mitico.bar</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© <span id="year">2026</span> Mítico · Pizza & Cocktail Bar — Miramar, Buenos Aires</span>
+    <span>Hecho con masa de 48 hs · <a href="https://www.instagram.com/mitico.bar" target="_blank" rel="noopener">@mitico.bar</a></span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5492236215071" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7 0c-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<script>
+// Cursor blob follow
+const blob = document.getElementById('blob');
+const blob2 = document.getElementById('blob2');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let bx = mx, by = my;
+window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function loop(){
+  bx += (mx - bx) * 0.06;
+  by += (my - by) * 0.06;
+  blob.style.transform = `translate(${bx - 260}px, ${by - 260}px)`;
+  blob2.style.transform = `translate(${(window.innerWidth - bx) - 190}px, ${by - 190}px)`;
+  requestAnimationFrame(loop);
+})();
+
+// Nav scrolled
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// Mobile menu
+document.getElementById('mob').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+}));
+
+// Reveal observer
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -60px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Counter animation
+const counters = document.querySelectorAll('[data-count]');
+const ioCount = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.count, 10);
+    const em = el.querySelector('em');
+    const emHTML = em ? em.outerHTML : '';
+    const dur = 1600;
+    const start = performance.now();
+    const fmt = n => n.toLocaleString('es-AR');
+    function tick(now){
+      const p = Math.min((now - start) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = Math.floor(target * eased);
+      el.innerHTML = fmt(v) + emHTML;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    ioCount.unobserve(el);
+  });
+}, { threshold: 0.4 });
+counters.forEach(c => ioCount.observe(c));
+
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Parallax hero card
+const igCard = document.querySelector('.ig-card');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < window.innerHeight && igCard) {
+    igCard.style.transform = `translateY(${y * 0.08}px)`;
+  }
+});
+</script>
+</body>
+</html>
