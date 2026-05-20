@@ -1,15 +1,11 @@
-# Kit / generador (no parte del sitio)
-CLAUDE.md
-INSTRUCCIONES.md
-.claude/
-download-images.js
-preview-paletas.html
-**/.readme
-
 # Dependencias / build
 node_modules/
 package-lock.json
 package.json
+
+# Editor / config local
+.claude/
+.vscode/
 
 # Sistema
 .DS_Store
